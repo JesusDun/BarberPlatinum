@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111111">
+    <title>Administrador | Barber Platinum</title>
+    <link rel="icon" type="image/x-icon" href="./assets/img/BarberPlatinum-Logo.ico">
+    <link rel="stylesheet" href="./assets/css/admin.css">
+</head>
+<body>
+    <main class="admin-shell">
+        <header class="admin-header">
+            <a class="admin-brand" href="./index.html">
+                <img src="./assets/img/logo/BarberPlatinum-Logo.png" alt="" width="54" height="54">
+                <span class="brand-name">BARBER <strong>PLATINUM</strong><small>ESTILO · DETALLE · DISTINCIÓN</small></span>
+            </a>
+            <a class="admin-back-link" href="./index.html"><span aria-hidden="true">←</span> Volver al sitio</a>
+        </header>
+
+        <section id="loginPanel" class="admin-card auth-card" aria-labelledby="loginTitle" hidden>
+            <div class="auth-mark">
+                <img src="./assets/img/logo/BarberPlatinum-192x192.png" alt="Barber Platinum" width="82" height="82">
+            </div>
+            <p class="admin-eyebrow">ACCESO PARA EL EQUIPO</p>
+            <h1 id="loginTitle">Tu barbería,<br><span> bajo control.</span></h1>
+            <p class="admin-intro">Inicia sesión para consultar y administrar las citas.</p>
+
+            <form id="loginForm">
+                <label for="loginUser">Usuario o correo</label>
+                <input id="loginUser" name="login" autocomplete="username" required maxlength="190">
+                <label for="loginPassword">Contraseña</label>
+                <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+                <button class="admin-button" type="submit"><span aria-hidden="true">✦</span> Entrar al panel</button>
+            </form>
+            <p id="loginMessage" class="admin-message" role="status" aria-live="polite"></p>
+
+            <form id="setupForm" hidden>
+                <hr>
+                <h2>Crear la primera cuenta</h2>
+                <p class="admin-intro">Este registro solo está disponible desde localhost, o con una clave de configuración del servidor.</p>
+                <label for="setupUsername">Usuario</label>
+                <input id="setupUsername" name="username" autocomplete="username" minlength="3" maxlength="50" required>
+                <label for="setupEmail">Correo</label>
+                <input id="setupEmail" name="email" type="email" autocomplete="email" maxlength="190" required>
+                <label for="setupPassword">Contraseña (mínimo 10 caracteres)</label>
+                <input id="setupPassword" name="password" type="password" autocomplete="new-password" minlength="10" required>
+                <label for="setupKey">Clave inicial (si el servidor la solicita)</label>
+                <input id="setupKey" name="setupKey" type="password" autocomplete="off">
+                <button class="admin-button admin-button-secondary" type="submit">Crear cuenta de administrador</button>
+                <p id="setupMessage" class="admin-message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section id="dashboardPanel" class="dashboard-card" hidden>
+            <div class="dashboard-heading">
+                <div>
+                    <p class="admin-eyebrow"><span class="eyebrow-line"></span> TU ESPACIO DE TRABAJO</p>
+                    <h1>Agenda <span>de citas</span></h1>
+                    <p id="welcomeMessage" class="admin-intro"></p>
+                </div>
+                <button id="logoutButton" class="admin-button admin-button-secondary" type="button">
+                    <span aria-hidden="true">↪</span> Cerrar sesión
+                </button>
+            </div>
+
+            <div class="stats-grid" aria-label="Resumen de citas">
+                <article class="stat-card stat-total">
+                    <span class="stat-label">TOTAL DE CITAS</span>
+                    <strong id="totalCount" class="stat-value">0</strong>
+                    <span class="stat-note">En todos los estados</span>
+                    <span class="stat-decoration" aria-hidden="true">✂</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">PENDIENTES</span>
+                    <strong id="pendingCount" class="stat-value">0</strong>
+                    <span class="stat-note">Esperando atención</span>
+                    <span class="stat-dot dot-pending" aria-hidden="true"></span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">CONFIRMADAS</span>
+                    <strong id="confirmedCount" class="stat-value">0</strong>
+                    <span class="stat-note">Listas para la silla</span>
+                    <span class="stat-dot dot-confirmed" aria-hidden="true"></span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">COMPLETADAS</span>
+                    <strong id="completedCount" class="stat-value">0</strong>
+                    <span class="stat-note">Servicio realizado</span>
+                    <span class="stat-dot dot-completed" aria-hidden="true"></span>
+                </article>
+            </div>
+
+            <section class="appointments-panel" aria-labelledby="appointmentsTitle">
+                <div class="section-heading">
+                    <div>
+                        <p class="admin-eyebrow">ORGANIZACIÓN DIARIA</p>
+                        <h2 id="appointmentsTitle">Tus citas</h2>
+                    </div>
+                    <div class="appointment-toolbar">
+                        <label class="sr-only" for="statusFilter">Filtrar citas por estado</label>
+                        <select id="statusFilter">
+                            <option value="">Todas las citas</option>
+                            <option value="pendiente">Pendientes</option>
+                            <option value="confirmada">Confirmadas</option>
+                            <option value="completada">Completadas</option>
+                            <option value="cancelada">Canceladas</option>
+                        </select>
+                        <button id="refreshButton" class="admin-button admin-button-secondary" type="button">
+                            <span aria-hidden="true">↻</span> Actualizar
+                        </button>
+                    </div>
+                </div>
+                <p id="dashboardMessage" class="admin-message" role="status" aria-live="polite"></p>
+                <div class="table-wrap">
+                    <table class="appointments-table">
+                        <thead>
+                            <tr>
+                                <th>FECHA Y HORA</th>
+                                <th>CLIENTE</th>
+                                <th>SERVICIO</th>
+                                <th>BARBERO</th>
+                                <th>PRECIO</th>
+                                <th>ESTADO</th>
+                                <th>ACCIÓN</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentsBody"></tbody>
+                    </table>
+                </div>
+                <p id="emptyState" class="empty-state" hidden>
+                    <span aria-hidden="true">✂</span>
+                    <strong>Aún no hay citas por aquí</strong>
+                    <small>Cuando tus clientes agenden, aparecerán en esta lista.</small>
+                </p>
+            </section>
+            <div class="dashboard-footer">
+                <span>BARBER PLATINUM</span>
+                <span>UN BUEN CORTE CAMBIA TODO.</span>
+            </div>
+        </section>
+    </main>
+    <script src="./assets/js/admin.js"></script>
+</body>
+</html>

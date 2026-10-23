@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!-- Evitar que los motores de búsqueda indexen la página offline -->
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#2d2d2d">
+    
+    <title>Sin Conexión - Barber Platinum</title>
+    
+    <!-- Íconos del sitio web -->
+    <link rel="icon" href="./assets/img/BarberPlatinum-Logo.ico">
+    <link rel="shortcut icon" href="./assets/img/BarberPlatinum-Logo.ico">
+    <link rel="apple-touch-icon" href="./assets/img/BarberPlatinum-Logo.ico">
+
+    <!-- CSS del Template -->
+    <link rel="stylesheet" href="./assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body style="display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f7f7f7;">
+    
+    <div class="text-center" style="padding: 20px; max-width: 450px;">
+        <!-- Logo Centrado -->
+        <img src="./assets/img/logo/BarberPlatinum-Logo.png" alt="Barber Platinum Logo" style="width: 130px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 25px;">
+        
+        <!-- Mensaje -->
+        <h2 style="color: #2d2d2d; margin-bottom: 20px;">Sin Conexión a Internet</h2>
+        <p class="text-muted">Revisa tu conexión para consultar horarios y reservar. Cuando vuelvas a tener internet, intenta de nuevo.</p>
+        
+        <!-- Botones -->
+        <div class="mt-4" style="display: flex; justify-content: center; align-items: center;">
+            <a class="btn btn-secondary" style="margin-right: 15px; padding: 20px 24px;" href="./">Inicio</a>
+            <button class="btn header-btn" onclick="window.location.reload();">Reintentar</button>
+        </div>
+    </div>
+
+    <!-- Script de recarga automática al volver el internet -->
+    <script>
+        window.addEventListener("online", function () {
+            window.location.reload();
+        });
+    </script>
+</body>
+</html>
