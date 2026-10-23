@@ -14,5 +14,9 @@ RUN sed -i 's/^Listen 80$/Listen 10000/' /etc/apache2/ports.conf \
 # Copiar todos los archivos de tu proyecto al directorio público de Apache
 COPY . /var/www/html/
 
+# Fail the image build if frontend dependencies are missing from the build context.
+RUN test -s /var/www/html/assets/js/vendor/jquery-1.12.4.min.js \
+    && test -s /var/www/html/assets/js/vendor/modernizr-3.5.0.min.js
+
 # Exponer el puerto HTTP utilizado por Render
 EXPOSE 10000
