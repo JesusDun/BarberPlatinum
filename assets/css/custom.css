@@ -150,3 +150,38 @@ body.modal-open .btn-flotante-movil {
         right: 20px;
     }
 }
+
+@media (max-width: 575px) {
+    .slider-area {
+        background-image:
+            linear-gradient(rgba(10, 9, 8, .56), rgba(10, 9, 8, .68)),
+            url("../img/hero/h1hero.jpg") !important;
+        background-attachment: scroll !important;
+        background-position: 70% 62% !important;
+        background-size: auto 130% !important;
+    }
+
+    .slider-area .single-slider {
+        min-height: 500px;
+    }
+
+    .slider-area .hero__caption {
+        padding-top: 52px;
+    }
+
+    .slider-area .hero__caption span {
+        margin-bottom: 17px;
+        font-size: 16px;
+        letter-spacing: .1em;
+    }
+
+    .slider-area .hero__caption h1 {
+        width: 100%;
+        font-size: clamp(23px, 6.5vw, 28px);
+        line-height: 1.28;
+    }
+
+    .slider-area .stock-text {
+        display: none;
+    }
+}
