@@ -38,6 +38,10 @@
         </div>
     </div>
     <!-- Fin de la Pantalla de Carga -->
+    <div id="pwaConnectionStatus" class="pwa-connection-status" role="status" aria-live="polite" hidden>
+        Sin conexión. Puedes consultar la información guardada, pero necesitas internet para reservar.
+    </div>
+    <button type="button" id="btnInstalarApp" class="pwa-install-button" hidden>Instalar Barber Platinum</button>
     <header>
         <!-- Inicio del Encabezado -->
         <div class="header-area header-transparent pt-20">
@@ -64,11 +68,13 @@
                                             <li><a href="servicios.html">Servicios</a></li>
                                             <li class="active"><a href="portafolio.html">Portafolio</a></li>
                                             <li><a href="contacto.html">Contacto</a></li>
+                                            <li><a href="admin.html">Administrador</a></li>
                                         </ul>
                                     </nav>
                                 </div>
                                 <div class="header-right-btn f-right d-none d-lg-block ml-30">
                                     <a href="#" class="btn header-btn" data-toggle="modal" data-target="#modalReserva">AGENDAR CITA!</a>
+                                    <a href="admin.html" class="btn admin-access-button">ADMINISTRADOR</a>
                                 </div>
                             </div>
                         </div>   
@@ -101,6 +107,14 @@
         <!-- Inicio del Portafolio de la Galería -->
         <div class="gallery-area section-padding30">
             <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-xl-6 col-lg-7 col-md-9 col-sm-10">
+                        <div class="section-tittle text-center mb-100">
+                            <span>Nuestra Galería de Imágenes</span>
+                            <h2>Imágenes de <br> Barber Platinum</h2>
+                        </div>
+                    </div>
+                </div>
                 <div class="row">
                     <div class="col-lg-4 col-md-6 col-sm-6">
                         <div class="box snake mb-30">
@@ -131,8 +145,57 @@
         </div>
         <!-- Fin del Portafolio de la Galería -->
     </main>
+
+    <!-- Modal de Reserva de Citas -->
+    <div class="modal fade" id="modalReserva" tabindex="-1" role="dialog" aria-labelledby="modalReservaTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title" id="modalReservaTitle">Reserva tu Turno</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+            <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="formReserva">
+            <div class="form-group mb-3">
+                <label for="nombreCliente">1. Ingresa tu nombre completo</label>
+                <input type="text" class="form-control" id="nombreCliente" placeholder="Tu Nombre" required style="width: 100%; border: 1px solid #e2e2e2; border-radius: 5px; height: 42px; padding-left: 18px;">
+            </div>
+            <div class="form-group mb-3">
+                <label for="selectServicio">2. Elige tu servicio</label>
+                <select class="form-control" id="selectServicio" required>
+                <option value="">Cargando servicios...</option>
+                </select>
+            </div>
+            <div class="form-group mb-3">
+                <label for="selectBarbero">3. Elige tu barbero</label>
+                <select class="form-control" id="selectBarbero" required>
+                <option value="">Cargando barberos...</option>
+                </select>
+            </div>
+            <div class="form-group mb-3">
+                <label for="fechaCita">4. Selecciona la fecha</label>
+                <input type="date" class="form-control" id="fechaCita" required>
+            </div>
+            <div class="form-group mb-3">
+                <label>5. Horarios disponibles</label>
+                <div id="contenedorHorarios" class="d-flex flex-wrap gap-2 mt-2">
+                <p class="text-muted small">Selecciona una fecha y barbero para ver los horarios.</p>
+                </div>
+            </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn header-btn" id="btnConfirmarCita">Confirmar Cita</button>
+        </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Inicio del Footer -->
     <footer>
-        <!-- Inicio del Footer -->
         <div class="footer-area section-bg" data-background="assets/img/gallery/footer_bg.png">
             <div class="container">
                 <div class="footer-top footer-padding">
@@ -141,7 +204,7 @@
                             <div class="single-footer-caption mb-50">
                                 <!-- logo -->
                                 <div class="footer-logo">
-                                    <a href="index.html"><img src="assets/img/logo/BarberPlatinum-Logo.pmg" alt=""></a>
+                                    <a href="index.html"><img src="assets/img/logo/BarberPlatinum-Logo.png" alt=""></a>
                                 </div>
                                 <div class="footer-tittle">
                                     <div class="footer-pera">
@@ -159,8 +222,8 @@
                     <div class="row d-flex justify-content-between align-items-center">
                         <div class="col-xl-9 col-lg-8">
                             <div class="footer-copy-right">
-                                <p>
-                                Copyright &copy;<script>document.write(new Date().getFullYear());</script> Todos los derechos reservados | Este sitio web es desarrollado <i class="" aria-hidden="true"></i> por <a href="https://www.instagram.com/jesus_.dun/" target="_blank">Jesús García</a>
+                                <p style="font-size: 12px; line-height: 1.4;">
+                                | Copyright &copy;<script>document.write(new Date().getFullYear());</script> Todos los derechos reservados a Barber Platinum | <br> | Este sitio web es desarrollado <i class="" aria-hidden="true"></i> por <a href="https://www.instagram.com/jesus_.dun/" target="_blank">Jesús García</a> |
                                 </p>
                             </div>
                         </div>
@@ -176,8 +239,8 @@
                 </div>
             </div>
         </div>
-        <!-- Fin del Footer -->
     </footer>
+    <!-- Fin del Footer -->
     <!-- Scroll Up -->
     <div id="back-top" >
         <a title="Go to Top" href="#"> <i class="fas fa-level-up-alt"></i></a>
@@ -223,6 +286,11 @@
     <!-- Jquery Plugins, main Jquery -->	
     <script src="./assets/js/plugins.js"></script>
     <script src="./assets/js/main.js"></script>
-    
+    <script src="./assets/js/reservas.js"></script>
+    <script src="./assets/js/pwa-app.js"></script>
+
+    <a href="#" class="btn-flotante-movil" data-toggle="modal" data-target="#modalReserva">
+        <i class="fas fa-calendar-alt" style="margin-right: 8px; font-size: 18px;"></i> AGENDAR CITA
+    </a>
     </body>
 </html>
