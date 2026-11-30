@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . "/admin_common.php";
+require_once __DIR__ . "/funciones_administrador.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     admin_json_response(["error" => "Método no permitido."], 405);

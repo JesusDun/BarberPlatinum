@@ -98,9 +98,13 @@
                         <h2 id="appointmentsTitle">Tus citas</h2>
                     </div>
                     <div class="appointment-toolbar">
-                        <label class="sr-only" for="statusFilter">Filtrar citas por estado</label>
+                        <button id="newAppointmentButton" class="admin-button" type="button" aria-expanded="false" aria-controls="manualAppointmentForm">
+                            <span aria-hidden="true">＋</span> Registrar cita
+                        </button>
+                        <label class="sr-only" for="statusFilter">Filtrar citas</label>
                         <select id="statusFilter">
-                            <option value="">Todas las citas</option>
+                            <option value="upcoming" selected>Activas y próximas</option>
+                            <option value="all">Todas (historial)</option>
                             <option value="pendiente">Pendientes</option>
                             <option value="confirmada">Confirmadas</option>
                             <option value="completada">Completadas</option>
@@ -110,6 +114,57 @@
                             <span aria-hidden="true">↻</span> Actualizar
                         </button>
                     </div>
+                </div>
+                <form id="manualAppointmentForm" class="manual-appointment-form" hidden>
+                    <div class="manual-form-heading">
+                        <div>
+                            <p class="admin-eyebrow">REGISTRO DE RECEPCIÓN</p>
+                            <h3>Nueva cita</h3>
+                        </div>
+                        <p>La cita quedará confirmada y bloqueará el horario para reservas en línea.</p>
+                    </div>
+                    <div class="manual-form-grid">
+                        <div>
+                            <label for="manualClientName">Nombre del cliente</label>
+                            <input id="manualClientName" name="nombre_cliente" required maxlength="100" autocomplete="name">
+                        </div>
+                        <div>
+                            <label for="manualClientPhone">Teléfono (opcional)</label>
+                            <input id="manualClientPhone" name="telefono_cliente" inputmode="tel" autocomplete="tel" placeholder="10 a 15 dígitos">
+                        </div>
+                        <div>
+                            <label for="manualService">Servicio</label>
+                            <select id="manualService" name="servicio_id" required>
+                                <option value="">Cargando servicios...</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="manualBarber">Barbero</label>
+                            <select id="manualBarber" name="barbero_id" required>
+                                <option value="">Cargando barberos...</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="manualDate">Fecha</label>
+                            <input id="manualDate" name="fecha" type="date" required>
+                        </div>
+                        <div>
+                            <label for="manualTime">Horario disponible</label>
+                            <select id="manualTime" name="hora_inicio" required disabled>
+                                <option value="">Elige servicio, barbero y fecha</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="manual-form-actions">
+                        <p id="manualAppointmentMessage" class="admin-message" role="status" aria-live="polite"></p>
+                        <button id="cancelManualAppointment" class="admin-button admin-button-secondary" type="button">Cancelar</button>
+                        <button id="saveManualAppointment" class="admin-button" type="submit">Guardar cita confirmada</button>
+                    </div>
+                </form>
+                <div id="newAppointmentAlert" class="new-appointment-alert" role="alert" aria-live="assertive" hidden>
+                    <span class="alert-mark" aria-hidden="true">✦</span>
+                    <p id="newAppointmentAlertText"></p>
+                    <button id="dismissAppointmentAlert" type="button" aria-label="Cerrar aviso">×</button>
                 </div>
                 <p id="dashboardMessage" class="admin-message" role="status" aria-live="polite"></p>
                 <div class="table-wrap">

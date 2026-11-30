@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . "/admin_common.php";
+require_once __DIR__ . "/funciones_administrador.php";
+require_once __DIR__ . "/utilidades_citas.php";
 admin_require_login();
 
 if ($_SERVER["REQUEST_METHOD"] === "GET") {
@@ -28,6 +29,30 @@ $data = json_decode(file_get_contents("php://input"), true);
 if (!is_array($data)) {
     admin_json_response(["error" => "La solicitud no es válida."], 400);
 }
+
+if (isset($data["action"]) && $data["action"] === "create") {
+    try {
+        $appointmentId = bp_create_appointment($pdo, $prefix, [
+            "nombre_cliente" => isset($data["nombre_cliente"]) ? $data["nombre_cliente"] : null,
+            "telefono_cliente" => isset($data["telefono_cliente"]) ? $data["telefono_cliente"] : null,
+            "servicio_id" => isset($data["servicio_id"]) ? $data["servicio_id"] : null,
+            "barbero_id" => isset($data["barbero_id"]) ? $data["barbero_id"] : null,
+            "fecha" => isset($data["fecha"]) ? $data["fecha"] : null,
+            "hora_inicio" => isset($data["hora_inicio"]) ? $data["hora_inicio"] : null
+        ], "confirmada");
+
+        admin_json_response([
+            "message" => "Cita registrada y confirmada.",
+            "id" => $appointmentId
+        ], 201);
+    } catch (InvalidArgumentException $error) {
+        admin_json_response(["error" => $error->getMessage()], 400);
+    } catch (PDOException $error) {
+        error_log("Error registrando cita desde el panel: " . $error->getMessage());
+        admin_json_response(["error" => "No se pudo registrar la cita."], 500);
+    }
+}
+
 $id = isset($data["id"]) ? filter_var($data["id"], FILTER_VALIDATE_INT) : false;
 $status = isset($data["status"]) && is_string($data["status"]) ? $data["status"] : "";
 $validStatuses = ["pendiente", "confirmada", "completada", "cancelada"];

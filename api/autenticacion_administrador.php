@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . "/admin_common.php";
+require_once __DIR__ . "/funciones_administrador.php";
 
 try {
     if ($_SERVER["REQUEST_METHOD"] === "GET") {

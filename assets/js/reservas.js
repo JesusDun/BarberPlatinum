@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // 4. Funciones de Carga (Servicios, Barberos, Horarios)
     function cargarServicios() {
-        fetch('api/get_servicios.php')
+        fetch('api/obtener_servicios.php')
             .then(function(response) {
                 return response.json().then(function(data) {
                     if (!response.ok) {
@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function cargarBarberos() {
-        fetch('api/get_barberos.php')
+        fetch('api/obtener_barberos.php')
             .then(function(response) {
                 return response.json().then(function(data) {
                     if (!response.ok) {
@@ -135,12 +135,16 @@ document.addEventListener('DOMContentLoaded', function() {
         const idBarbero = selectBarbero.value;
         const fecha = inputFecha.value;
 
-        if (idBarbero && fecha) {
+        if (idBarbero && fecha && selectServicio.value) {
             contenedorHorarios.innerHTML = '<p class="text-muted small" style="grid-column: span 3;">Buscando horarios...</p>';
             horaSeleccionada = ''; 
 
-            const parametros = new URLSearchParams({ barbero: idBarbero, fecha: fecha });
-            fetch(`api/get_horarios.php?${parametros.toString()}`)
+            const parametros = new URLSearchParams({
+                barbero: idBarbero,
+                fecha: fecha,
+                servicio: selectServicio.value
+            });
+            fetch(`api/obtener_horarios.php?${parametros.toString()}`)
                 .then(function(response) {
                     return response.json().then(function(data) {
                         if (!response.ok) {
@@ -192,7 +196,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     );
                 });
         } else {
-            mostrarMensajeHorarios('Selecciona una fecha y barbero para ver los horarios.');
+            mostrarMensajeHorarios('Selecciona un servicio, una fecha y un barbero para ver los horarios.');
         }
     }
 
@@ -226,6 +230,7 @@ document.addEventListener('DOMContentLoaded', function() {
     } else {
         selectBarbero.addEventListener('change', cargarHorarios);
     }
+    selectServicio.addEventListener('change', cargarHorarios);
 
     // 7. Click en Confirmar Cita
     btnConfirmarCita.addEventListener('click', function() {

@@ -469,6 +469,127 @@ body {
     min-height: 40px;
 }
 
+.manual-appointment-form {
+    padding: 22px 23px 20px;
+    border-bottom: 1px solid var(--line);
+    background:
+        radial-gradient(ellipse at 100% 0, rgba(216, 180, 90, .08), transparent 55%),
+        rgba(255, 255, 255, .015);
+}
+
+.manual-form-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 14px;
+}
+
+.manual-form-heading .admin-eyebrow {
+    margin-bottom: 5px;
+    font-size: 9px;
+}
+
+.manual-form-heading h3 {
+    margin: 0;
+    color: var(--white);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.manual-form-heading > p {
+    max-width: 390px;
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.55;
+    text-align: right;
+}
+
+.manual-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 16px;
+}
+
+.manual-form-grid label {
+    display: block;
+    margin: 0 0 7px;
+    color: #ddd9cf;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.manual-form-grid input,
+.manual-form-grid select {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid rgba(255, 255, 255, .13);
+    border-radius: 5px;
+    outline: none;
+    background: #111110;
+    color: var(--white);
+    font: inherit;
+    font-size: 12px;
+}
+
+.manual-form-grid input:focus,
+.manual-form-grid select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(216, 180, 90, .12);
+}
+
+.manual-form-grid select:disabled {
+    color: #858178;
+    cursor: not-allowed;
+}
+
+.manual-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.manual-form-actions .admin-message {
+    flex: 1;
+    margin: 0;
+}
+
+.new-appointment-alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 23px 0;
+    padding: 12px 14px;
+    border: 1px solid rgba(216, 180, 90, .45);
+    border-radius: 6px;
+    background: rgba(216, 180, 90, .1);
+    color: var(--gold-light);
+}
+
+.new-appointment-alert .alert-mark {
+    color: var(--gold);
+}
+
+.new-appointment-alert p {
+    flex: 1;
+    margin: 0;
+    font-size: 12px;
+}
+
+.new-appointment-alert button {
+    border: 0;
+    background: transparent;
+    color: var(--gold-light);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
 .appointments-panel > .admin-message {
     margin: 0;
     padding: 0 23px;
@@ -616,6 +737,10 @@ body {
     .appointments-table {
         min-width: 900px;
     }
+
+    .manual-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 620px) {
@@ -685,6 +810,10 @@ body {
         grid-template-columns: 1fr auto;
     }
 
+    .appointment-toolbar #newAppointmentButton {
+        grid-column: 1 / -1;
+    }
+
     .appointment-toolbar select {
         min-width: 0;
         width: 100%;
@@ -692,6 +821,38 @@ body {
 
     .appointments-panel > .admin-message {
         padding: 0 16px;
+    }
+
+    .manual-appointment-form {
+        padding: 19px 16px;
+    }
+
+    .manual-form-heading {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .manual-form-heading > p {
+        text-align: left;
+    }
+
+    .manual-form-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .manual-form-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .manual-form-actions .admin-button {
+        width: 100%;
+    }
+
+    .new-appointment-alert {
+        margin-right: 16px;
+        margin-left: 16px;
     }
 
     .dashboard-footer {

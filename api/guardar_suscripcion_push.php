@@ -14,7 +14,7 @@ if (isset($_SERVER['CONTENT_LENGTH']) && (int) $_SERVER['CONTENT_LENGTH'] > 1638
     exit;
 }
 
-require_once 'config.php';
+require_once __DIR__ . "/conexion_bd.php";
 
 $data = json_decode(file_get_contents("php://input"), true);
 $telefonoRaw = is_array($data) && isset($data['telefono_cliente']) && is_string($data['telefono_cliente'])

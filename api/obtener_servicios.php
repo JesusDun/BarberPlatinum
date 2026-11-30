@@ -2,7 +2,7 @@
 header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=UTF-8");
 
-require_once 'config.php';
+require_once __DIR__ . "/conexion_bd.php";
 
 try {
     // Usamos el prefijo dinámico para consultar la tabla correcta

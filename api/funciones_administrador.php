@@ -15,7 +15,7 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-require_once __DIR__ . "/config.php";
+require_once __DIR__ . "/conexion_bd.php";
 
 if (empty($_SESSION["admin_csrf"])) {
     $_SESSION["admin_csrf"] = bin2hex(random_bytes(32));
