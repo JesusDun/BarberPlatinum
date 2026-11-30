@@ -2,7 +2,7 @@ function asset(file) {
     return `./${file || ""}`;
 }
 
-const PRECACHENAME = "barber-platinum-precache-v13";
+const PRECACHENAME = "barber-platinum-precache-v14";
 const OFFLINEURL = asset("offline.html");
 const PRECACHEFILES = [
     asset("manifest.json"),

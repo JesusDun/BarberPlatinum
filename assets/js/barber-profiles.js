@@ -22,19 +22,7 @@
         const portrait = document.createElement("div");
         portrait.className = "barber-profile-portrait";
         const name = typeof barber.nombre === "string" ? barber.nombre.trim() : "";
-        const barberId = Number(barber.id);
-        if (Number.isSafeInteger(barberId) && barberId > 0) {
-            const image = document.createElement("img");
-            image.src = `./assets/img/gallery/barbero-${barberId}.jpg`;
-            image.alt = `Fotografía de ${name}`;
-            image.loading = "lazy";
-            image.addEventListener("error", function () {
-                portrait.replaceChildren(createInitial(name));
-            }, { once: true });
-            portrait.appendChild(image);
-        } else {
-            portrait.appendChild(createInitial(name));
-        }
+        portrait.appendChild(createInitial(name));
 
         const details = document.createElement("div");
         details.className = "barber-profile-details";
