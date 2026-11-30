@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     );
                 });
         } else {
-            mostrarMensajeHorarios('Selecciona un servicio, una fecha y un barbero para ver los horarios.');
+            mostrarMensajeHorarios('Atención de lunes a viernes, de 10 a.m. a 8 p.m. <br> y sábados de 10 a.m. a 7 p.m. Domingo cerrado. <br> Selecciona una fecha y barbero para ver los horarios.');
         }
     }
 
@@ -219,7 +219,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (fechaObj.getDay() === 0) { 
                 alert("¡Día de descanso! Los domingos la barbería está cerrada.");
                 this.value = ''; 
-                mostrarMensajeHorarios('Selecciona una fecha y barbero para ver los horarios.');
+                mostrarMensajeHorarios('Atención de lunes a viernes, de 10 a.m. a 8 p.m. <br> y sábados de 10 a.m. a 7 p.m. Domingo cerrado. <br> Selecciona una fecha y barbero para ver los horarios.');
                 return; 
             }
         }
@@ -286,7 +286,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Limpiar todo después del éxito
                 document.getElementById('formReserva').reset();
                 horaSeleccionada = '';
-                mostrarMensajeHorarios('Selecciona una fecha y barbero para ver los horarios.');
+                mostrarMensajeHorarios('Atención de lunes a viernes, de 10 a.m. a 8 p.m. <br> y sábados de 10 a.m. a 7 p.m. Domingo cerrado. <br> Selecciona una fecha y barbero para ver los horarios.');
                 
                 if (typeof $!== 'undefined') {$('#selectServicio').niceSelect('update');
                     $('#selectBarbero').niceSelect('update');
