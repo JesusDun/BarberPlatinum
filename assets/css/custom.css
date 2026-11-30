@@ -271,3 +271,76 @@ body.modal-open .btn-flotante-movil {
         height: 300px;
     }
 }
+
+.best-pricing .pricing-list ul li .pricing-name,
+.best-pricing .pricing-list ul li .pricing-dots {
+    color: #010101 !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+}
+
+.best-pricing .pricing-list ul li .pricing-dots {
+    white-space: pre;
+}
+
+@media (max-width: 991px) {
+    .best-pricing .container > .row.justify-content-end {
+        justify-content: center !important;
+    }
+
+    .best-pricing .section-tittle {
+        margin-bottom: 24px;
+        text-align: center;
+    }
+
+    .best-pricing .row > .col-lg-6.col-md-6.col-sm-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .best-pricing .pricing-list {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+    }
+
+    .best-pricing .pricing-list ul {
+        margin: 0;
+        padding: 0;
+    }
+
+    .best-pricing .pricing-list ul li {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+
+    .best-pricing .pricing-list ul li .pricing-dots {
+        display: none;
+    }
+
+    .best-pricing .pricing-list ul li .pricing-name {
+        min-width: 0;
+    }
+
+    .best-pricing .pricing-list ul li .pricing-price {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .best-pricing .pricing-img {
+        margin: 28px auto 0;
+        padding-top: 0;
+    }
+
+    .best-pricing .pricing-img .pricing-img2 {
+        position: static;
+        display: block !important;
+        width: 100%;
+        max-width: 477px;
+        height: auto;
+        margin: 0 auto;
+    }
+}
