@@ -197,7 +197,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     );
                 });
         } else {
-            mostrarMensajeHorarios('Atención de lunes a sábado, de 10 a.m. a 8 p.m.\ny sábados de 10 a.m. a 7 p.m. Domingo cerrado.\nSelecciona un servicio, barbero y fecha para ver los horarios.');
+            mostrarMensajeHorarios('Atención de lunes a viernes, de 10 a.m. a 8 p.m.\ny sábados de 10 a.m. a 7 p.m. Domingo cerrado.\nSelecciona un servicio, barbero y fecha para ver los horarios.');
         }
     }
 
@@ -220,7 +220,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (fechaObj.getDay() === 0) { 
                 alert("¡Día de descanso! Los domingos la barbería está cerrada.");
                 this.value = ''; 
-                mostrarMensajeHorarios('Atención de lunes a sábado, de 10 a.m. a 8 p.m.\ny sábados de 10 a.m. a 7 p.m. Domingo cerrado.\nSelecciona un servicio, barbero y fecha para ver los horarios.');
+                mostrarMensajeHorarios('Atención de lunes a viernes, de 10 a.m. a 8 p.m.\ny sábados de 10 a.m. a 7 p.m. Domingo cerrado.\nSelecciona un servicio, barbero y fecha para ver los horarios.');
                 return; 
             }
         }
@@ -287,7 +287,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Limpiar todo después del éxito
                 document.getElementById('formReserva').reset();
                 horaSeleccionada = '';
-                mostrarMensajeHorarios('Atención de lunes a sábado, de 10 a.m. a 8 p.m.\ny sábados de 10 a.m. a 7 p.m. Domingo cerrado.\nSelecciona un servicio, barbero y fecha para ver los horarios.');
+                mostrarMensajeHorarios('Atención de lunes a viernes, de 10 a.m. a 8 p.m.\ny sábados de 10 a.m. a 7 p.m. Domingo cerrado.\nSelecciona un servicio, barbero y fecha para ver los horarios.');
                 
                 if (typeof $!== 'undefined') {$('#selectServicio').niceSelect('update');
                     $('#selectBarbero').niceSelect('update');
