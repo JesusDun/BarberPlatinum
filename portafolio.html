@@ -167,30 +167,41 @@
         </div>
         <div class="modal-body">
             <form id="formReserva">
+            
+            <!-- Paso 1: Nombre del Cliente -->
             <div class="form-group mb-3">
                 <label for="nombreCliente">1. Ingresa tu nombre completo</label>
                 <input type="text" class="form-control" id="nombreCliente" placeholder="Tu Nombre" required style="width: 100%; border: 1px solid #e2e2e2; border-radius: 5px; height: 42px; padding-left: 18px;">
             </div>
+
+            <!-- Paso 2: Servicio -->
             <div class="form-group mb-3">
                 <label for="selectServicio">2. Elige tu servicio</label>
                 <select class="form-control" id="selectServicio" required>
                 <option value="">Cargando servicios...</option>
+                <!-- Aquí inyectaremos los datos con JS/PHP -->
                 </select>
             </div>
+
+            <!-- Paso 3: Barbero -->
             <div class="form-group mb-3">
                 <label for="selectBarbero">3. Elige tu barbero</label>
                 <select class="form-control" id="selectBarbero" required>
                 <option value="">Cargando barberos...</option>
                 </select>
             </div>
+
+            <!-- Paso 4: Fecha -->
             <div class="form-group mb-3">
                 <label for="fechaCita">4. Selecciona la fecha</label>
                 <input type="date" class="form-control" id="fechaCita" required>
             </div>
+
+            <!-- Paso 5: Horarios Dinámicos -->
             <div class="form-group mb-3">
                 <label>5. Horarios disponibles</label>
                 <div id="contenedorHorarios" class="d-flex flex-wrap gap-2 mt-2">
-                <p class="text-muted small">Atención de lunes a viernes, de 10 a.m. a 8 p.m. <br> y sábados de 10 a.m. a 7 p.m. Domingo cerrado. <br> Selecciona un servicio, barbero y fecha para ver los horarios.</p>
+                <p class="text-muted small">Atención de lunes a viernes, de 10 a.m. a 8 p.m. <br> y sábados de 10 a.m. a 7 p.m. Domingo cerrado. <br> Selecciona un servicio, barbero y fecha <br> para ver los horarios.</p>
                 </div>
             </div>
             </form>
@@ -202,6 +213,7 @@
         </div>
     </div>
     </div>
+    <!-- Fin del Modal de Reserva de Citas -->
 
     <!-- Inicio del Footer -->
     <footer>
@@ -232,7 +244,7 @@
                         <div class="col-xl-9 col-lg-8">
                             <div class="footer-copy-right">
                                 <p style="font-size: 12px; line-height: 1.4;">
-                                | Copyright &copy;<script>document.write(new Date().getFullYear());</script> Todos los derechos reservados a Barber Platinum | <br> | Este sitio web es desarrollado <i class="" aria-hidden="true"></i> por <a href="https://www.instagram.com/jesus_.dun/" target="_blank">Jesús García</a> |
+                                | Copyright &copy;<script>document.write(new Date().getFullYear());</script> Todos los derechos reservados <br> a Barber Platinum | <br> | Este sitio web es desarrollado <i class="" aria-hidden="true"></i> por <a href="https://www.instagram.com/jesus_.dun/" target="_blank">Jesús García</a> |
                                 </p>
                             </div>
                         </div>
@@ -250,6 +262,7 @@
         </div>
     </footer>
     <!-- Fin del Footer -->
+
     <!-- Scroll Up -->
     <div id="back-top" >
         <a title="Go to Top" href="#"> <i class="fas fa-level-up-alt"></i></a>
