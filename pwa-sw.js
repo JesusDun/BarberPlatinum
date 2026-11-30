@@ -2,7 +2,7 @@ function asset(file) {
     return `./${file || ""}`;
 }
 
-const PRECACHENAME = "barber-platinum-precache-v1";
+const PRECACHENAME = "barber-platinum-precache-v2";
 const OFFLINEURL = asset("offline.html");
 const PRECACHEFILES = [
     asset("manifest.json"),
@@ -56,6 +56,9 @@ const PRECACHEFILES = [
     asset("assets/js/slick.min.js"),
     asset("assets/js/wow.min.js"),
     asset("assets/js/animated.headline.js"),
+    asset("assets/js/jquery.counterup.min.js"),
+    asset("assets/js/waypoints.min.js"),
+    asset("assets/js/hover-direction-snake.min.js"),
     asset("assets/js/jquery.magnific-popup.js"),
     asset("assets/js/gijgo.min.js"),
     asset("assets/js/jquery.nice-select.min.js"),
