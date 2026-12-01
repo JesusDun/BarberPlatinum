@@ -76,10 +76,20 @@ if (installButton && mobileDevice && !standalone) {
     installButton.hidden = false;
 }
 
+if (installButton && window.jQuery) {
+    window.jQuery("#modalReserva")
+        .on("show.bs.modal", function () {
+            installButton.hidden = true;
+        })
+        .on("hidden.bs.modal", function () {
+            installButton.hidden = standalone || !(mobileDevice || installPrompt);
+        });
+}
+
 window.addEventListener("beforeinstallprompt", function (event) {
     event.preventDefault();
     installPrompt = event;
-    if (installButton && !standalone) {
+    if (installButton && !standalone && !document.body.classList.contains("modal-open")) {
         installButton.hidden = false;
     }
 });
@@ -88,8 +98,8 @@ if (installButton) {
     installButton.addEventListener("click", async function () {
         if (!installPrompt) {
             const instructions = appleMobile
-                ? "Para instalar Barber Platinum, toca Compartir y selecciona “Agregar a pantalla de inicio”."
-                : "Abre el menú de tu navegador y selecciona “Instalar aplicación” o “Agregar a pantalla de inicio”.";
+                ? "Para instalar Barber Platinum,\ntoca Compartir y selecciona\n“Agregar a pantalla de inicio”."
+                : "Abre el menú de tu navegador\ny selecciona “Instalar aplicación”\no “Agregar a pantalla de inicio”.";
             window.alert(instructions);
             return;
         }

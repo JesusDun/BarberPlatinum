@@ -59,8 +59,12 @@
 
 #modalReserva input[type="date"] {
     display: block;
-    width: 100%;
-    min-width: 0;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    -webkit-appearance: none;
+    appearance: none;
 }
 
 /* Ocultar el botón flotante automáticamente cuando se abre CUALQUIER modal */
