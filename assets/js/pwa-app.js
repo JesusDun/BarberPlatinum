@@ -66,6 +66,15 @@ let installPrompt = null;
 const installButton = document.getElementById("btnInstalarApp");
 const standalone = window.matchMedia("(display-mode: standalone)").matches ||
     window.navigator.standalone === true;
+const userAgent = navigator.userAgent || "";
+const appleMobile = /iPhone|iPad|iPod/i.test(userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const mobileDevice = (navigator.userAgentData && navigator.userAgentData.mobile) ||
+    appleMobile || /Android/i.test(userAgent);
+
+if (installButton && mobileDevice && !standalone) {
+    installButton.hidden = false;
+}
 
 window.addEventListener("beforeinstallprompt", function (event) {
     event.preventDefault();
@@ -78,6 +87,10 @@ window.addEventListener("beforeinstallprompt", function (event) {
 if (installButton) {
     installButton.addEventListener("click", async function () {
         if (!installPrompt) {
+            const instructions = appleMobile
+                ? "Para instalar Barber Platinum, toca Compartir y selecciona “Agregar a pantalla de inicio”."
+                : "Abre el menú de tu navegador y selecciona “Instalar aplicación” o “Agregar a pantalla de inicio”.";
+            window.alert(instructions);
             return;
         }
 

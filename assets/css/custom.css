@@ -49,10 +49,26 @@
 #modalReserva .form-group {
     width: 100% !important;
     clear: both !important; /* Evita que los elementos floten unos al lado de otros */
+    min-width: 0;
+}
+
+#modalReserva .form-control {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+#modalReserva input[type="date"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
 }
 
 /* Ocultar el botón flotante automáticamente cuando se abre CUALQUIER modal */
 body.modal-open .btn-flotante-movil {
+    display: none !important;
+}
+
+body.modal-open .pwa-install-button {
     display: none !important;
 }
 
@@ -195,9 +211,28 @@ body.modal-open .btn-flotante-movil {
 
 @media (max-width: 767px) {
     .gallery-area .box .gallery-img {
-        height: auto;
-        object-fit: contain;
+        height: clamp(220px, 70vw, 360px);
+        object-fit: cover;
         transform: none;
+    }
+
+    .gallery-area .section-tittle {
+        margin-bottom: 40px !important;
+        padding: 0 12px;
+    }
+
+    .gallery-area .section-tittle h2 {
+        font-size: clamp(1.75rem, 7vw, 3rem);
+        white-space: normal;
+    }
+
+    .cut-details.section-bg {
+        background-image:
+            linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .35)),
+            url("../img/gallery/section02.png") !important;
+        background-attachment: scroll !important;
+        background-position: center center;
+        background-size: cover;
     }
 }
 

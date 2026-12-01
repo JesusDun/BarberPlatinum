@@ -2,7 +2,7 @@ function asset(file) {
     return `./${file || ""}`;
 }
 
-const PRECACHENAME = "barber-platinum-precache-v11";
+const PRECACHENAME = "barber-platinum-precache-v12";
 const OFFLINEURL = asset("offline.html");
 const PRECACHEFILES = [
     asset("manifest.json"),
@@ -21,6 +21,11 @@ const PRECACHEFILES = [
     asset("assets/img/hero/h1hero.jpg"),
     asset("assets/img/gallery/about.jpg"),
     asset("assets/img/gallery/pricing2.jpg"),
+    asset("assets/img/gallery/section02.png"),
+    asset("assets/img/gallery/gallery1.jpg"),
+    asset("assets/img/gallery/gallery2.jpg"),
+    asset("assets/img/gallery/gallery3.jpg"),
+    asset("assets/img/gallery/gallery4.jpg"),
     asset("assets/img/gallery/footer_bg.png"),
     asset("assets/css/custom.css"),
     asset("assets/css/admin.css"),
